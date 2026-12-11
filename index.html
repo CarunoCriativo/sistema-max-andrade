@@ -2453,8 +2453,7 @@ ${formatClientAddressOneLine(c)}`).then(() => showToast('Endereço da obra copia
     function exportFinanceCSV() { downloadCSV([['Codigo', 'Obra', 'Total'], ...state.orders.map(o => [o.id, o.item, o.total])], 'obras_max_andrade.csv'); }
     function exportToolsCSV() { downloadCSV([['Equipamento', 'Valor'], ...state.tools.map(t => [t.name, t.price])], 'equipamentos_max_andrade.csv'); }
     function exportProjectsCSV() { downloadCSV([['Projeto', 'Status'], ...state.projects.map(p => [p.title, p.status])], 'projetos_max_andrade.csv'); }
-    function downloadCSV(rows, filename) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.join(';')).join('
-')], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click(); }
+    function downloadCSV(rows, filename) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click(); }
 
     function openModal() { document.getElementById('modal-backdrop').classList.add('open'); }
     function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
