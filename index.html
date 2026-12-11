@@ -1339,6 +1339,8 @@
       documentId: "", // Preencha CPF ou CNPJ/MEI se desejar exibir no orçamento
       defaultProposalNotes: "Validade desta proposta: 15 dias corridos. Inclui proteção completa de pisos, esquadrias e mobiliários com filme plástico e fita crepe, além de limpeza técnica pós-obra. Pagamento: 40% na reserva da data/início e 60% na entrega vistoriada.",
       storagePrefix: "max_andrade_pintura_v1",
+      defaultCloudUrl: "https://script.google.com/macros/s/AKfycbx7L_OTl_uxwK9lKR38mT1g2AAMYSx95cCHyYNIqI5DGIBXkr2lM0gv4iQOpPNk2s_c/exec",
+      defaultSpreadsheetId: "1TN8YmXzXkKsDfUHb-qt71fOpLtzWxObkdPiE5GtYRA4",
 
       // Paleta oficial extraída da logo (Laranja Airless + Grafite Metálico)
       primaryColor: "#f18329",
@@ -1825,7 +1827,7 @@
     function getCloudIntakeUrl() {
       const meta = getVaultMeta(), fromLink = new URLSearchParams(location.search).get('endpoint');
       const isPublic = new URLSearchParams(location.search).has('cadastro') || ['#cadastro', '#cliente'].includes(location.hash);
-      return fromLink || (!isPublic && meta && meta.cloudIntakeUrl ? meta.cloudIntakeUrl.trim() : '') || '';
+      return fromLink || (!isPublic && meta && meta.cloudIntakeUrl ? meta.cloudIntakeUrl.trim() : '') || WHITE_LABEL_CONFIG.defaultCloudUrl || '';
     }
     function buildDynamicAppsScript(spreadsheetId, adminToken) {
       const safeSheetId = (spreadsheetId || 'COLE_AQUI_O_ID_DA_SUA_PLANILHA').replace(/'/g, "\\'");
@@ -1921,9 +1923,10 @@ function hubAction(body) {
     }
     function openAppsScriptSetupModal() {
       const meta = getVaultMeta() || {};
-      const initialCode = buildDynamicAppsScript(meta.cloudSpreadsheetId || '', meta.cloudAdminToken || '');
+      const sheetVal = meta.cloudSpreadsheetId || WHITE_LABEL_CONFIG.defaultSpreadsheetId || '';
+      const initialCode = buildDynamicAppsScript(sheetVal, meta.cloudAdminToken || '');
       document.getElementById('modal-content').innerHTML = `<div class="modal-head"><h3>☁️ Conectar Planilha Google · Max Andrade</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <div class="form-row"><div><label>1. ID ou Link da Planilha Google</label><input type="text" id="gas-sheet-id" value="${priceEscape(meta.cloudSpreadsheetId || '')}" placeholder="Cole o ID ou URL da planilha..." oninput="updateGeneratedAppsScript()" /></div><div><label>2. Crie o Token / Senha do Hub</label><input type="text" id="gas-admin-token" value="${priceEscape(meta.cloudAdminToken || '')}" placeholder="Ex: MaxAirless2026" oninput="updateGeneratedAppsScript()" /></div></div>
+        <div class="form-row"><div><label>1. ID ou Link da Planilha Google</label><input type="text" id="gas-sheet-id" value="${priceEscape(sheetVal)}" placeholder="Cole o ID ou URL da planilha..." oninput="updateGeneratedAppsScript()" /></div><div><label>2. Crie o Token / Senha do Hub</label><input type="text" id="gas-admin-token" value="${priceEscape(meta.cloudAdminToken || '')}" placeholder="Ex: MaxAirless2026" oninput="updateGeneratedAppsScript()" /></div></div>
         <div style="margin-bottom:12px;"><label>3. URL do App da Web (terminada em /exec)</label><input type="url" id="gas-modal-url" value="${priceEscape(getCloudIntakeUrl())}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
         <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-bottom:12px;"><button class="btn" onclick="copyGasScriptCode()">📋 Copiar Código Gerado</button><button class="btn btn-primary" onclick="saveGasUrlFromModal()">💾 Salvar Configuração</button></div>
         <label>Código.gs Gerado Automaticamente</label><textarea rows="8" readonly style="font-family:var(--font-mono);font-size:11px;" id="gas-script-code">${priceEscape(initialCode)}</textarea>`;
