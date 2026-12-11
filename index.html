@@ -1828,8 +1828,8 @@
       return fromLink || (!isPublic && meta && meta.cloudIntakeUrl ? meta.cloudIntakeUrl.trim() : '') || '';
     }
     function buildDynamicAppsScript(spreadsheetId, adminToken) {
-      const safeSheetId = (spreadsheetId || 'COLE_AQUI_O_ID_DA_SUA_PLANILHA').replace(/'/g, "\'");
-      const safeToken = (adminToken || 'CRIE_UMA_SENHA_FORTE_PARA_O_HUB').replace(/'/g, "\'");
+      const safeSheetId = (spreadsheetId || 'COLE_AQUI_O_ID_DA_SUA_PLANILHA').replace(/'/g, "\\'");
+      const safeToken = (adminToken || 'CRIE_UMA_SENHA_FORTE_PARA_O_HUB').replace(/'/g, "\\'");
       const customKeys = (WHITE_LABEL_CONFIG.clientPortal.customPreferences || []).map(p => p.key);
       const allHeaders = ['id', 'status', 'createdAt', 'nome', 'instagram', 'whatsapp', 'aniversario', 'cpf', ...customKeys, 'cep', 'rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'referencia', 'payloadJson'];
       return `// Código gerado automaticamente para: ${WHITE_LABEL_CONFIG.brandName}
@@ -1874,7 +1874,7 @@ function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
     if (p.action === 'hub_status') return outputJson({ ok: true, protocol: 'WL_OFFICE_HUB_V4', hubId: 'wl:' + SPREADSHEET_ID });
-    if (p.action !== 'list') return outputJson({ ok: true, service: '${WHITE_LABEL_CONFIG.brandName.replace(/'/g, "\'")}', version: 4 });
+    if (p.action !== 'list') return outputJson({ ok: true, service: '${WHITE_LABEL_CONFIG.brandName.replace(/'/g, "\\'")}', version: 4 });
     if (!ADMIN_TOKEN || ADMIN_TOKEN === 'CRIE_UMA_SENHA_FORTE_PARA_O_HUB' || p.token !== ADMIN_TOKEN) throw new Error('Token inválido.');
     const rows = getSheet().getDataRange().getValues(), headers = rows[0].map(String), colJson = headers.indexOf('payloadJson'), items = [];
     for (let i = 1; i < rows.length; i++) {
